@@ -1,29 +1,29 @@
 import { useState } from 'react';
-import reactLogo from './assets/react.svg';
-import viteLogo from '/vite.svg';
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [darkMode, setDarkMode] = useState(false);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className={darkMode ? 'dark' : ''}>
+      <div className="flex min-h-screen justify-center bg-white dark:bg-gray-800">
+        <div className="p-8">
+          <h1 className="text-4xl font-bold text-gray-900 dark:text-white">Dark Mode Demo</h1>
+
+          <p className="mt-4 text-gray-600 dark:text-gray-300">
+            This text changes color in dark mode
+          </p>
+
+          <div className="mt-6 flex justify-center">
+            <button
+              onClick={() => setDarkMode(!darkMode)}
+              className="rounded-lg bg-blue-500 px-6 py-3 text-white hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-700"
+            >
+              {darkMode ? 'Dark Mode - 🌙' : 'Light Mode - ☀️'}
+            </button>
+          </div>
+        </div>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>count is {count}</button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">Click on the Vite and React logos to learn more</p>
-    </>
+    </div>
   );
 }
 
