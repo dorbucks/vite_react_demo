@@ -71,3 +71,81 @@ export default defineConfig([
   },
 ])
 ```
+
+# using vite + react + typescript
+```
+yarn create vite vite-demo -- --template react-ts
+# Use rolldown-vite (Experimental)?: -> No
+```
+
+# install prettier and eslint integration libs
+```
+yarn add -D prettier eslint-config-prettier eslint-plugin-prettier
+```
+
+# add prettierrc
+```
+# using tailwind CSS
+{
+  "tailwindConfig": "./client/tailwind.config.cjs", # for tailwind CSS
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "arrowParens": "always",
+  "embeddedLanguageFormatting": "auto",
+  "insertPragma": false,
+  "proseWrap": "preserve",
+  "quoteProps": "as-needed",
+  "requirePragma": false,
+  "rangeStart": 0,
+  "endOfLine": "auto",
+  "jsxSingleQuote": false,
+  "plugins": ["prettier-plugin-tailwindcss"] # for tailwind CSS
+}
+# simple config
+{
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "arrowParens": "always",
+  "endOfLine": "lf"
+}
+```
+
+# install tailwind CSS
+```
+yarn add -D install tailwindcss @tailwindcss/postcss postcss
+yarn add -D prettier-plugin-tailwindcss
+```
+
+# create postcss config
+```
+# postcss.config.mjs
+export default {
+  plugins: {
+    "@tailwindcss/postcss": {},
+  }
+}
+```
+
+# create tailwind config
+```
+# tailwind.config.mjs
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+};
+```
+
+# add tailwindcss to style.css
+```
+@import "tailwindcss";
+
+# ... other css configs
+```
